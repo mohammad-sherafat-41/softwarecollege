@@ -8,7 +8,7 @@ describe('learning content', () => {
     expect(new Set(lessonIds).size).toBe(lessonIds.length);
   });
   it('has valid quiz answer indexes', () => {
-    for (const q of questions) expect(q.answer).toBeGreaterThanOrEqual(0), expect(q.answer).toBeLessThan(q.options.length);
+    for (const q of questions) {\n    expect(q.answer).toBeGreaterThanOrEqual(0);\n    expect(q.answer).toBeLessThan(q.options.length);\n  }
   });
   it('has unique topic and mission identifiers', () => {
     expect(new Set(topics.map(t => t.id)).size).toBe(topics.length);
