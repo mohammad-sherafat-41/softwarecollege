@@ -1,4 +1,4 @@
-name: CI
+name: Software College CI
 on:
   push:
     branches: [main, master]
