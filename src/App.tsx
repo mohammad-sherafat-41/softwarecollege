@@ -27,7 +27,6 @@ function App() {
  const currentLesson = activeCourse.lessons.find(l=>l.id===activeLesson)??activeCourse.lessons[0];
  const nextLesson = ()=>{const i=activeCourse.lessons.findIndex(l=>l.id===activeLesson); if(i<activeCourse.lessons.length-1)setActiveLesson(activeCourse.lessons[i+1].id);else notify('You reached the end of this course.');};
  const choose = (item:Page)=>{setPage(item);setMobileOpen(false);setQuery('');};
- const startQuiz = ()=>{setQuizIndex(0);setSelected(null);setAnswered(false);setQuizScore(0);setPage('Challenges');};
  const answerQuiz = ()=>{if(selected===null)return; const correct=selected===questions[quizIndex].answer; setAnswered(true);if(correct)setQuizScore(s=>s+1);};
  const nextQuestion = ()=>{if(quizIndex<questions.length-1){setQuizIndex(i=>i+1);setSelected(null);setAnswered(false);}else{const score=quizScore+(selected===questions[quizIndex].answer?1:0);setLearner(p=>({...p,xp:p.xp+score*25,quizBest:{...p.quizBest,starter:Math.max(p.quizBest.starter??0,score)}}));notify(`Quiz complete: ${score}/${questions.length}`);setQuizIndex(0);setSelected(null);setAnswered(false);}};
  const saveCourse = (id:string)=>setLearner(p=>({...p,savedCourses:p.savedCourses.includes(id)?p.savedCourses.filter(x=>x!==id):[...p.savedCourses,id]}));
