@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Activity, ArrowDown, ArrowLeft, ArrowRight, Award, Bookmark, BookOpen, Bot, Check, ChevronDown, CircleHelp, Clock3, Code2, Compass, Flame, Gamepad2, GraduationCap, Home, Layers3, Menu, Moon, Play, Search, Settings2, ShieldCheck, Sparkles, Sun, Target, Trophy, X, Zap } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Activity, ArrowDown, ArrowLeft, ArrowRight, Award, Bookmark, BookOpen, Check, ChevronDown, Clock3, Code2, Compass, Flame, Gamepad2, GraduationCap, Home, Layers3, Menu, Moon, Play, Search, ShieldCheck, Sparkles, Sun, Target, Trophy, X, Zap } from 'lucide-react';
 import { courses, missions, principles, questions, topics } from './data';
 import { exportLearner, importLearner, initialLearner, loadLearner, saveLearner } from './storage';
 import type { Course, LearnerState, Topic } from './types';
@@ -20,7 +20,6 @@ function App() {
  useEffect(()=>saveLearner(learner),[learner]);
  const completedCount = learner.completedLessons.length;
  const progress = Math.min(100,Math.round(completedCount/Math.max(1,courses.reduce((a,c)=>a+c.lessons.length,0))*100));
- const allTopics = useMemo(()=>[...topics,...principles,...languages],[]);
  const filteredCourses = courses.filter(c=>(filter==='All'||c.category===filter||c.level===filter) && (c.title+' '+c.tags.join(' ')).toLowerCase().includes(query.toLowerCase()));
  const notify = (s:string)=>{setToast(s);window.setTimeout(()=>setToast(''),2400);};
  const completeLesson = (id:string)=>setLearner(p=>p.completedLessons.includes(id)?p:{...p,completedLessons:[...p.completedLessons,id],xp:p.xp+50});
